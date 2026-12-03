@@ -1,0 +1,194 @@
+/* Claude-Prime – panneau « Paramétrer vos choix » et blocs vidéo/carte masqués.
+   Contrastes vérifiés (WCAG AA) en clair et en sombre. */
+
+.consentement,
+.integration-bloquee {
+  --cs-fond: #ffffff;
+  --cs-texte: #1d2330;
+  --cs-discret: #5c6577;
+  --cs-bord: #5c6577;
+  --cs-lien: #3b5bdb;
+  --cs-bouton-fond: #3b5bdb;
+  --cs-bouton-texte: #ffffff;
+  --cs-bouton-survol: #2f4ab8;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .consentement,
+  :root:not([data-theme="light"]) .integration-bloquee {
+    --cs-fond: #1d2129;
+    --cs-texte: #e6e9ef;
+    --cs-discret: #9aa3b5;
+    --cs-bord: #9aa3b5;
+    --cs-lien: #9db0ff;
+    --cs-bouton-fond: #9db0ff;
+    --cs-bouton-texte: #14171d;
+    --cs-bouton-survol: #bccaff;
+  }
+}
+:root[data-theme="dark"] .consentement,
+:root[data-theme="dark"] .integration-bloquee {
+  --cs-fond: #1d2129;
+  --cs-texte: #e6e9ef;
+  --cs-discret: #9aa3b5;
+  --cs-bord: #9aa3b5;
+  --cs-lien: #9db0ff;
+  --cs-bouton-fond: #9db0ff;
+  --cs-bouton-texte: #14171d;
+  --cs-bouton-survol: #bccaff;
+}
+
+/* Panneau */
+.consentement {
+  position: fixed;
+  z-index: 1000;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  width: calc(100% - 32px);
+  max-width: 40rem;
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  padding: 20px;
+  background: var(--cs-fond);
+  color: var(--cs-texte);
+  border: 2px solid var(--cs-bord);
+  border-radius: 10px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  text-align: left;
+}
+.consentement[hidden],
+.consentement [hidden] { display: none; }
+.consentement h2 {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+  line-height: 1.3;
+  color: var(--cs-texte);
+}
+.consentement p { margin: 0 0 12px; }
+.consentement a,
+.integration-bloquee a { color: var(--cs-lien); }
+.consentement-aide { color: var(--cs-discret); font-size: 0.9rem; margin: 12px 0 0 !important; }
+
+/* Boutons : les trois du premier écran ont exactement le même style */
+.consentement-boutons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+[data-ecran="personnaliser"] .consentement-boutons { grid-template-columns: 1fr; }
+@media (max-width: 34rem) {
+  .consentement-boutons { grid-template-columns: 1fr; } /* empilés, toujours de même largeur */
+}
+.consentement-bouton {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 2px solid var(--cs-bouton-fond);
+  border-radius: 6px;
+  background: var(--cs-bouton-fond);
+  color: var(--cs-bouton-texte);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.consentement-bouton:hover { background: var(--cs-bouton-survol); border-color: var(--cs-bouton-survol); }
+
+/* Focus visible partout */
+.consentement :focus-visible,
+.integration-bloquee :focus-visible,
+.integration-active iframe:focus-visible {
+  outline: 3px solid var(--cs-texte, currentColor);
+  outline-offset: 2px;
+}
+/* Le titre reçoit le focus par programme (tabindex=-1) : il n'est pas cliquable, pas de cadre */
+.consentement h2:focus,
+.consentement h2:focus-visible { outline: none; }
+
+/* Écran Personnaliser */
+.consentement-usages { list-style: none; margin: 0 0 16px; padding: 0; }
+.consentement-usage {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--cs-bord);
+}
+.consentement-usage p { margin: 2px 0 0; color: var(--cs-discret); font-size: 0.95rem; }
+.consentement-usage-nom { font-weight: 600; }
+
+.consentement-interrupteur {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 4px 6px;
+  border: 0;
+  background: transparent;
+  color: var(--cs-texte);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.consentement-piste {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  box-sizing: border-box;
+  border: 2px solid var(--cs-bord);
+  border-radius: 12px;
+  background: var(--cs-fond);
+}
+.consentement-piste::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--cs-bord);
+}
+.consentement-interrupteur[aria-checked="true"] .consentement-piste {
+  background: var(--cs-bouton-fond);
+  border-color: var(--cs-bouton-fond);
+}
+.consentement-interrupteur[aria-checked="true"] .consentement-piste::after {
+  left: 22px;
+  background: var(--cs-bouton-texte);
+}
+.consentement-etat { min-width: 2.2em; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .consentement-piste::after { transition: left 0.15s; }
+}
+
+/* Vidéos et cartes masquées */
+.integration-bloquee {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 8px;
+  aspect-ratio: 16 / 9;
+  max-width: 100%;
+  padding: 20px;
+  background: var(--cs-fond);
+  color: var(--cs-texte);
+  border: 2px dashed var(--cs-bord);
+  border-radius: 8px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.integration-bloquee p { margin: 0; }
+.integration-active iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+.integration-active[data-type="carte"] iframe { aspect-ratio: 4 / 3; }
