@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cookies et traceurs – Claude-Prime</title>
+  <meta name="description" content="Liste des cookies et traceurs du site Claude-Prime et paramétrage de vos choix.">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="consentement.css">
+  <script src="consentement.js" defer></script>
+  <style>
+    .tableau-traceurs { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+    .tableau-traceurs caption { text-align: left; font-weight: 600; margin-bottom: 8px; }
+    .tableau-traceurs th,
+    .tableau-traceurs td { border: 1px solid var(--c-border); padding: 8px; text-align: left; vertical-align: top; }
+    .tableau-traceurs thead th { background: var(--c-surface); }
+    .defilement { overflow-x: auto; }
+  </style>
+</head>
+<body class="page">
+  <header class="site-entete">
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+    <div class="barre">
+      <a class="nom" href="index.html">Claude-Prime</a>
+      <nav aria-label="Menu principal">
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="outils.html">Outils de vibe coding</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="contenu" tabindex="-1">
+    <h1>Cookies et traceurs</h1>
+    <p>Version de cette liste : 3 décembre 2026.</p>
+
+    <h2 id="parametrer">Votre choix</h2>
+    <p>Rien n'est chargé tant que vous n'avez pas choisi. Si vous refusez, ou si vous fermez le panneau avec la touche Échap,
+      aucun des services ci-dessous n'est activé.</p>
+    <p>Votre choix est gardé 6 mois. Le panneau revient plus tôt si cette liste change.
+      Vous pouvez le modifier à tout moment avec le lien « Paramétrer vos choix » en bas de chaque page.</p>
+    <p><a href="#parametrer" data-consentement-ouvrir>Paramétrer vos choix maintenant</a></p>
+
+    <h2>Liste</h2>
+    <div class="defilement">
+      <table class="tableau-traceurs">
+        <caption>Cookies et traceurs utilisés sur le site</caption>
+        <thead>
+          <tr>
+            <th scope="col">Usage</th>
+            <th scope="col">Service et traceur</th>
+            <th scope="col">Rôle</th>
+            <th scope="col">Accord demandé</th>
+            <th scope="col">Durée</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Mémoriser votre choix</th>
+            <td>Ce site. Donnée <code>claude-prime-consentement</code> dans le stockage local de votre navigateur (pas un cookie).</td>
+            <td>Garder vos réponses (oui ou non pour chaque usage), la version de cette liste, la date du choix et sa date limite.
+              Rien n'est envoyé à un serveur.</td>
+            <td>Non : nécessaire pour respecter votre choix.</td>
+            <td>6 mois</td>
+          </tr>
+          <tr>
+            <th scope="row">Statistiques</th>
+            <td><span class="a-completer">[À COMPLÉTER : nom de l'outil de mesure d'audience, société, cookies déposés]</span></td>
+            <td>Mesure d'audience : savoir quelles pages sont consultées.</td>
+            <td>Oui</td>
+            <td><span class="a-completer">[À COMPLÉTER : durée]</span></td>
+          </tr>
+          <tr>
+            <th scope="row" rowspan="2">Vidéos (YouTube, carte)</th>
+            <td>YouTube (Google), lecteur intégré <code>youtube-nocookie.com</code>. Cookies de YouTube, déposés au moment où la vidéo est affichée :
+              voir la <a href="https://policies.google.com/technologies/cookies?hl=fr">page de Google sur les cookies</a>.</td>
+            <td>Afficher et lire les vidéos.</td>
+            <td>Oui. Sans accord, chaque vidéo est remplacée par un bouton « Afficher la vidéo ».</td>
+            <td>Fixée par Google</td>
+          </tr>
+          <tr>
+            <td>Carte : <span class="a-completer">[À COMPLÉTER : service de cartes et ses cookies]</span></td>
+            <td>Afficher une carte.</td>
+            <td>Oui. Sans accord, la carte est remplacée par un bouton « Afficher la carte ».</td>
+            <td><span class="a-completer">[À COMPLÉTER : durée]</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Hébergeur</h2>
+    <p>L'hébergeur du site peut traiter des données techniques de connexion (par exemple l'adresse IP).
+      Détails dans <a href="donnees-personnelles.html">Cookies et données personnelles</a> et les <a href="mentions-legales.html">mentions légales</a>.</p>
+
+    <h2>Effacer votre choix</h2>
+    <p>Supprimez les données du site dans les réglages de votre navigateur : le panneau s'affichera à nouveau à votre prochaine visite.</p>
+  </main>
+  <footer class="pied">
+    <nav aria-label="Pied de page">
+      <ul>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="aide.html">Aide</a></li>
+        <li><a href="info-site.html">Info site</a></li>
+        <li><a href="accessibilite.html">Accessibilité : non conforme</a></li>
+        <li><a href="donnees-personnelles.html">Cookies / Données personnelles</a></li>
+        <li><a href="cookies.html#parametrer" data-consentement-ouvrir>Paramétrer vos choix</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </nav>
+    <p class="copyright">© 2026 Nathalie Nino</p>
+  </footer>
+</body>
+</html>
