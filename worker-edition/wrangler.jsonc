@@ -1,0 +1,18 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "claude-prime-edition",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  // Adresse publique : https://claude-prime-edition.nathaliecards.workers.dev
+  // /edition est protégé par l'application Access « Claude-Prime – édition ».
+  "vars": {
+    // Ni l'un ni l'autre n'est un secret.
+    "ACCESS_TEAM_DOMAIN": "pink-feather-44.cloudflareaccess.com",
+    "ACCESS_AUD": "e8a73d219f322b196e609f8b60efbf5f846fe999ce615444da0dda01dcff9ba2"
+  },
+  "kv_namespaces": [
+    // Espace KV « claude-prime-edition-CONTENUS », créé le 10/12/2026 (pas un secret).
+    { "binding": "CONTENUS", "id": "083431fae81c46109d880b99d8153250" }
+  ]
+}
