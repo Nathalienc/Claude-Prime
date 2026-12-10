@@ -1,0 +1,35 @@
+# Met à jour la date « Dernière mise à jour du site » (info-site.html)
+# à chaque modification de la branche main.
+name: Date de mise à jour
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  date:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Écrire la date du jour (heure de Paris)
+        run: |
+          mois=(janvier février mars avril mai juin juillet août septembre octobre novembre décembre)
+          iso=$(TZ=Europe/Paris date +%Y-%m-%d)
+          jour=$(TZ=Europe/Paris date +%-d)
+          m=$(TZ=Europe/Paris date +%-m)
+          annee=$(TZ=Europe/Paris date +%Y)
+          [ "$jour" = "1" ] && jour="1er"
+          texte="$jour ${mois[$((m-1))]} $annee"
+          sed -i -E "s|<time id=\"derniere-maj\" datetime=\"[^\"]*\">[^<]*</time>|<time id=\"derniere-maj\" datetime=\"$iso\">$texte</time>|" info-site.html
+
+      - name: Enregistrer si la date a changé
+        run: |
+          if git diff --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Date de mise à jour du site"
+          git push
