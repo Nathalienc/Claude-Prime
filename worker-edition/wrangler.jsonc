@@ -1,0 +1,18 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "claude-prime-edition",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  // Adresse publique : https://claude-prime-edition.nathaliecards.workers.dev
+  // /edition est protégé par l'application Access « Claude-Prime – édition ».
+  "vars": {
+    // Ni l'un ni l'autre n'est un secret.
+    "ACCESS_TEAM_DOMAIN": "pink-feather-44.cloudflareaccess.com",
+    "ACCESS_AUD": "e8a73d219f322b196e609f8b60efbf5f846fe999ce615444da0dda01dcff9ba2"
+  },
+  "kv_namespaces": [
+    // Sans "id", Wrangler crée l'espace KV au premier déploiement.
+    { "binding": "CONTENUS" }
+  ]
+}
