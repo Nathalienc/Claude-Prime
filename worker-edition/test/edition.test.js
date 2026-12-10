@@ -121,6 +121,22 @@ test("bon jeton → 200, contenu enregistré, e-mail noté mais pas affiché", a
   assert.ok(!texte.includes(EMAIL));
 });
 
+// --- page d'édition ----------------------------------------------------------
+test("page /edition/ : 401 sans jeton, formulaire avec bon jeton, sans e-mail", async () => {
+  const sans = await worker.fetch(new Request("https://x.workers.dev/edition/"), env);
+  assert.equal(sans.status, 401);
+  const avec = await worker.fetch(new Request("https://x.workers.dev/edition/", { headers: { "Cf-Access-Jwt-Assertion": await signer(contenuValide()) } }), env);
+  assert.equal(avec.status, 200);
+  const page = await avec.text();
+  assert.match(page, /<form/);
+  assert.ok(!page.includes(EMAIL));
+});
+
+test("page d'accueil publique sans connexion → 200", async () => {
+  const r = await worker.fetch(new Request("https://x.workers.dev/"), env);
+  assert.equal(r.status, 200);
+});
+
 // --- cas en plus -----------------------------------------------------------
 test("réglages vides → 503", async () => {
   env.ACCESS_AUD = "";
