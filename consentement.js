@@ -15,7 +15,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "2026-12-03";
+  var VERSION = "2026-12-10";
   var CLE = "claude-prime-consentement";
   var DUREE_MOIS = 6;
   var PAGE_COOKIES = "cookies.html";
@@ -28,8 +28,8 @@
     },
     {
       id: "videos",
-      nom: "Vidéos (YouTube, carte)",
-      texte: "Affichage des vidéos YouTube et des cartes. Ces services peuvent déposer leurs propres cookies."
+      nom: "Vidéos (YouTube)",
+      texte: "Affichage des vidéos YouTube. YouTube peut déposer ses propres cookies."
     }
   ];
 
@@ -181,7 +181,7 @@
     /* Écran 1 */
     var e1 = el("div", { "class": "consentement-ecran", "data-ecran": "accueil" });
     e1.appendChild(el("h2", { id: "consentement-titre", tabindex: "-1" }, "Paramétrer vos choix"));
-    var phrase = el("p", {}, "Avec votre accord, ce site mesure son audience et affiche des vidéos et des cartes de services externes. ");
+    var phrase = el("p", {}, "Avec votre accord, ce site mesure son audience et affiche des vidéos YouTube. ");
     phrase.appendChild(el("a", { href: PAGE_COOKIES }, "Liste des cookies"));
     e1.appendChild(phrase);
     var r1 = el("div", { "class": "consentement-boutons" });
