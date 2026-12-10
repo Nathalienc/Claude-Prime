@@ -58,6 +58,25 @@ const PAGE_ACCUEIL = `<!doctype html><html lang="fr"><head><meta charset="utf-8"
 <body style="font-family:system-ui,sans-serif;max-width:40rem;margin:2rem auto;padding:0 1rem">
 <h1>Claude-Prime – contenus</h1><p>Cette adresse sert les textes du site. Lecture : <code>/contenus/&lt;nom&gt;</code>.</p></body></html>`;
 
+// Liste publique des contenus : noms seulement (ni e-mail, ni journal).
+async function pageListe(env) {
+  const noms = [];
+  let curseur;
+  do {
+    const r = await env.CONTENUS.list({ cursor: curseur });
+    for (const k of r.keys) if (NOM_VALIDE.test(k.name)) noms.push(k.name);
+    curseur = r.list_complete ? undefined : r.cursor;
+  } while (curseur);
+  const liste = noms.length
+    ? `<ul>${noms.map((n) => `<li><a href="/contenus/${n}">${n}</a></li>`).join("")}</ul>`
+    : "<p>Aucun contenu pour l'instant.</p>";
+  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contenus – Claude-Prime</title></head>
+<body style="font-family:system-ui,sans-serif;max-width:40rem;margin:2rem auto;padding:0 1rem;line-height:1.5">
+<h1>Contenus enregistrés</h1><p>Choisissez un contenu pour afficher son texte.</p>${liste}
+<p><a href="/">Retour</a></p></body></html>`;
+}
+
 const html = (page) => new Response(page, {
   headers: {
     "Content-Type": "text/html; charset=utf-8",
@@ -110,6 +129,7 @@ export default {
     // Partie publique : lecture seule.
     if (request.method !== "GET" && request.method !== "HEAD") return json({ erreur: "Méthode non permise" }, 405);
     if (url.pathname === "/") return html(PAGE_ACCUEIL);
+    if (url.pathname === "/contenus" || url.pathname === "/contenus/") return html(await pageListe(env));
     const m = url.pathname.match(/^\/contenus\/([^/]+)$/);
     if (!m || !NOM_VALIDE.test(m[1])) return json({ erreur: "Introuvable" }, 404);
     const texte = await env.CONTENUS.get(m[1]); // valeur seule, sans les métadonnées (donc sans e-mail)

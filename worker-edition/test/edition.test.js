@@ -40,6 +40,7 @@ function fauxKV() {
     async put(k, v, o = {}) { donnees.set(k, { valeur: v, metadata: o.metadata }); },
     async get(k) { return donnees.has(k) ? donnees.get(k).valeur : null; },
     async delete(k) { donnees.delete(k); },
+    async list() { return { keys: [...donnees.keys()].sort().map((name) => ({ name })), list_complete: true }; },
   };
 }
 
@@ -135,6 +136,21 @@ test("page /edition/ : 401 sans jeton, formulaire avec bon jeton, sans e-mail", 
 test("page d'accueil publique sans connexion → 200", async () => {
   const r = await worker.fetch(new Request("https://x.workers.dev/"), env);
   assert.equal(r.status, 200);
+});
+
+test("/contenus liste les noms, sans e-mail ni journal", async () => {
+  const vide = await worker.fetch(new Request("https://x.workers.dev/contenus"), env);
+  assert.equal(vide.status, 200);
+  assert.match(await vide.text(), /Aucun contenu/);
+
+  await modifier(await signer(contenuValide()), "accueil", "Bonjour");
+  await worker.fetch(new Request("https://x.workers.dev/edition/contenus/accueil", { method: "DELETE", headers: { "Cf-Access-Jwt-Assertion": await signer(contenuValide()) } }), env);
+  await modifier(await signer(contenuValide()), "horaires", "9h-18h");
+  const r = await worker.fetch(new Request("https://x.workers.dev/contenus/"), env);
+  const page = await r.text();
+  assert.match(page, /href="\/contenus\/horaires"/);
+  assert.ok(!page.includes("_journal"));
+  assert.ok(!page.includes(EMAIL));
 });
 
 // --- cas en plus -----------------------------------------------------------
