@@ -12,7 +12,7 @@
     "ACCESS_AUD": "e8a73d219f322b196e609f8b60efbf5f846fe999ce615444da0dda01dcff9ba2"
   },
   "kv_namespaces": [
-    // Sans "id", Wrangler crée l'espace KV au premier déploiement.
-    { "binding": "CONTENUS" }
+    // Espace KV « claude-prime-edition-CONTENUS », créé le 10/12/2026 (pas un secret).
+    { "binding": "CONTENUS", "id": "083431fae81c46109d880b99d8153250" }
   ]
 }
