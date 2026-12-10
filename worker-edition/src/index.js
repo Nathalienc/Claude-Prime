@@ -7,6 +7,7 @@
 // mais n'est jamais renvoyé dans une réponse.
 
 import { verifierAccess, ErreurAccess } from "./access.js";
+import { routeFiches } from "./fiches.js";
 
 const NOM_VALIDE = /^[a-z0-9][a-z0-9-]{0,63}$/;
 const TAILLE_MAX = 100 * 1024; // 100 Ko par contenu
@@ -33,6 +34,7 @@ const PAGE_EDITION = `<!doctype html>
 label{display:block;margin-top:1rem;font-weight:600}input,textarea{width:100%;font:inherit;padding:.4rem;box-sizing:border-box}
 textarea{min-height:12rem}button{margin-top:1rem;font:inherit;padding:.4rem 1rem}#etat{margin-top:1rem}</style></head>
 <body><h1>Édition des contenus</h1>
+<p><a href="/edition/fiche">Nouvelle fiche (titre, information, commentaire)</a></p>
 <form id="f"><label for="nom">Nom du contenu (a-z, 0-9, tirets)</label>
 <input id="nom" name="nom" required pattern="[a-z0-9][a-z0-9\\-]{0,63}" value="accueil">
 <button type="button" id="charger">Charger</button>
@@ -90,6 +92,8 @@ async function edition(request, env, email, chemin) {
   if ((chemin === "/edition" || chemin === "/edition/") && (request.method === "GET" || request.method === "HEAD")) {
     return html(PAGE_EDITION);
   }
+  const reponseFiche = await routeFiches(request, env, email, chemin);
+  if (reponseFiche) return reponseFiche;
   const m = chemin.match(/^\/edition\/contenus\/([^/]+)$/);
   if (!m) return json({ erreur: "Introuvable" }, 404);
   const nom = m[1];
