@@ -1,0 +1,58 @@
+# Déploie le Worker d'édition (worker-edition/) sur Cloudflare
+# à chaque modification de ce dossier sur main, ou à la demande (onglet Actions).
+#
+# Secret GitHub nécessaire : CLOUDFLARE_API_TOKEN
+#   (Settings → Secrets and variables → Actions → New repository secret)
+#   Jeton Cloudflare limité au compte, avec Workers Scripts, Workers KV Storage
+#   et Workers R2 Storage en « Edit ». Il n'apparaît jamais dans les journaux.
+name: Déployer le Worker d'édition
+
+on:
+  push:
+    branches: [main]
+    paths: ["worker-edition/**", ".github/workflows/deployer-worker.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deployer-worker
+  cancel-in-progress: false
+
+jobs:
+  deployer:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: worker-edition
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Vérifier le jeton Cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::Secret CLOUDFLARE_API_TOKEN absent (Settings → Secrets and variables → Actions)."
+            exit 1
+          fi
+          statut=$(curl -fsS https://api.cloudflare.com/client/v4/user/tokens/verify \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" | jq -r '.result.status // "inconnu"') || statut="refusé"
+          echo "Statut du jeton : $statut"
+          if [ "$statut" != "active" ]; then
+            echo "::error::Le jeton Cloudflare n'est pas valide ou pas actif (statut : $statut)."
+            exit 1
+          fi
+
+      - name: Tests
+        run: npm test
+
+      - name: Déployer
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx --yes wrangler@4 deploy

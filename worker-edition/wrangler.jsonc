@@ -1,9 +1,13 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "claude-prime-edition",
+  // Identifiant du compte Cloudflare (pas un secret) : évite de donner au jeton
+  // de déploiement le droit de lire la liste des comptes.
+  "account_id": "8474c71dcdd3013fc02eaaa921fe3977",
   "main": "src/index.js",
   "compatibility_date": "2026-11-01",
   "workers_dev": true,
+  "preview_urls": false,
   // Adresse publique : https://claude-prime-edition.nathaliecards.workers.dev
   // /edition est protégé par l'application Access « Claude-Prime – édition ».
   "vars": {
@@ -14,5 +18,10 @@
   "kv_namespaces": [
     // Espace KV « claude-prime-edition-CONTENUS », créé le 10/12/2026 (pas un secret).
     { "binding": "CONTENUS", "id": "083431fae81c46109d880b99d8153250" }
+  ],
+  "r2_buckets": [
+    // Bucket R2 privé (aucun accès public) : le Worker y accède par liaison,
+    // sans clé d'accès. Les fiches y sont rangées en JSON sous « fiches/ ».
+    { "binding": "FICHES", "bucket_name": "claude-prime-fiches" }
   ]
 }
